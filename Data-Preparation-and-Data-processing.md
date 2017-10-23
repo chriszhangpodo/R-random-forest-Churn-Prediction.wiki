@@ -10,4 +10,4 @@
 # Data feature analytics
 
 Using R studio to pre-analyse the data feature
-1 Looking the summary of the data
+1. Looking the summary of the data
