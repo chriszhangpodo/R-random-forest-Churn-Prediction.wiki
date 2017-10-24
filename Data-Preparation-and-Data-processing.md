@@ -10,9 +10,12 @@
 # Data feature analytics
 
 Using R studio to pre-analyse the data feature  
-Looking the summary of the data  
+Looking the summary of the data  (need to use `df <- df[,-c(a:b,c)]` to exclude the features that did not want to input) 
 `summary(fulldata1)`  
+if the data has categorical type, you may want to use `df$a <- as.factor(df$a)` to switch it to factor Or just read.table again  
 
+Before do any feature engineering, keep feature in character is a better choice  
+ 
 And then we could get total 77 features summary: 
 1. contract_life_year and month has negative value which is not valid and need to be cleaned
 2. client attitude answer has a lot of NA, so we decided to change the feature to one hot encode  
@@ -20,9 +23,35 @@ And then we could get total 77 features summary:
 4. In order to have the most accurate feature and optimize the learning, for one contract, we will use AVG / MIN / MAX / TOTAL to calculate the calling data (per one contract from one client, staff may run a lot of calls to the client, so we had to capture as much as possible calling data in the input)  
 5. For a lot of the categorical data, if there is a NA, we will mark it as a new factor called "unknown"  
 
-### with a lot of the data feature work, we did it in SQL server. we will think to use hadoop Map-reduce job to push the hard work if data volume is large enough. Actually, next episode we will discuss how to use hadoop to process the big data with Map-reduce  
+-----------few ideas on this stage---------  
+{With a lot of the data feature work, we did it in SQL server. we will think to use hadoop Map-reduce job to push the hard work if data volume is large enough. Actually, next episode (new project) we will discuss how to use hadoop to process the big data with Map-reduce  
 
-### in the same time, by using 400,000 observations, we may not quickly train the sample data in the future (even we just use 20% portion of the total), we need to think distributed calculation in our cross validation in the training.
+In the same time, by using 400,000 observations, we may not quickly train the sample data in the future (even we just use 20% portion of the total), we need to think distributed calculation in our cross validation in the training. 
 
-### By having 400,000 rows data, it is not realistic to use "leave one out" CV method, let's discuss this later   
+By having 400,000 rows data, it is not realistic to use "leave one out" CV method, let's discuss this later  
+
+Say we will need to re-balance the data by having same portion size of the churned and not churned contracts when we finish the training set split.}  
+
+# Data cleaning and sampling
+
+1. removing the contract_life_days/months/years with negative value
+2. removing all the CATEGORICAL NAs if you did not want to increase a level (assume this is just a smaller part, in my case, it is about 300:400,000)
+3. By using `prop.table(table(fulldata2$CHURN_FLAG_A))` to look up the churned and not churned contract portion  
+4. removing the column with IDs and too many levels (usually large than 50?)
+5. do a feature selection with numeric features by using `cor()` in library(corrplot). With those features that their correlation is very large to each other, we could remove one 
+6. using Learning Vector Quantization (LVQ) model to determine the feature importance --- this needs training the data 
+
+I did not do the step 5 to 6 as i did not want to remove any feature before i had my first training  
+
+We will use 25% of the data for training and testing(validation), then use another 75% of the data for prediction  
+`library(caret)`  
+`library(ROSE)`  
+`library(dplyr)`   
+Using package caret to create the training and validation portion `trainingportion <- createDatapartition(y=data$target,p=0.25,list=FALSE)`   
+
+Using ROSE to re-balance the churned and not churned observation partition. The ROSE package provides a good measure of SMOTE sampling method by using over/under sampling cross the data. `ovun.sample(data$target~.,data=data, method="over",N= 40000)`  
+
+Using dplyr package to easily select / filter the data in cleaning process
+
+
 
