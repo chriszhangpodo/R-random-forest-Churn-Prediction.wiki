@@ -5,7 +5,7 @@
 4. Data contains categorical type / numeric type /Date type
 5. Data contains NA 
 6. Assume Data had no writing errors (except NAs, all other is valuable)
-7. Assume all date is in just data format only
+7. Assume all date is in just date format only
 
 # Data feature analytics
 
@@ -41,7 +41,7 @@ Say we will need to re-balance the data by having same portion size of the churn
 5. do a feature selection with numeric features by using `cor()` in library(corrplot). With those features that their correlation is very large to each other, we could remove one 
 6. using Learning Vector Quantization (LVQ) model to determine the feature importance --- this needs training the data 
 
-I did not do the step 5 to 6 as i did not want to remove any feature before i had my first training  
+Initially, I did not want to do the step 5 to 6 as i did not want to remove any feature before i had my first training  
 
 We will use 25% of the data for training and testing(validation), then use another 75% of the data for prediction  
 `library(caret)`  
