@@ -1,6 +1,7 @@
 # Some talks before our model
 
-**1 what is Random forest and how did it work  **  
+**1 what is Random forest and how did it work**  
+
 Random forest is a supervised learning algorithm which could be used in many cases. It has two significant feature "random" and forest. Random forest is based on the decision tree concept foundation.  
 
 Random refers when building the single tree, the way that the data is selected.  
@@ -10,7 +11,7 @@ Forest means, when there are about 500 trees getting built in the algorithm; whe
 
 By having this features, RF also could be treated as a bagging algorithm which will significantly reduce the variance (the results of the model comes from average voting score, and each tree was built by the sample which was used by boostrap method with replacement, thus the variance will be reduced compared with single tree). 
 
-**2 What kind of problems it could be used  **  
+**2 What kind of problems it could be used**   
 
 Classification and regression (if the target data type is not a factor)
 
