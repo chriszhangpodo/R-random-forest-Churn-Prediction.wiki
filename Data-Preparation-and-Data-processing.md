@@ -68,7 +68,7 @@ IF it is a numeric feature with several categorical feature, we could use ANOVA
 
 With large correlation feature pairs, we generally will leave one in, but still depends on the mtry value. 
 
-Another try is dump all features with a small size of portion data, setting 100 trees with out any CV to run a training and then check the varImp on the feature 
+Another try is dumping all features with a small size of portion data, setting 100 trees with out any CV to run a training and then check the varImp on the feature 
 
 We use rfcv to get the best mtry is between 16- 24, then we choose 24 will be the mtry. 
 
