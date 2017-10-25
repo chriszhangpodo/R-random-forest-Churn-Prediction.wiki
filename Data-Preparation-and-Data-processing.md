@@ -47,11 +47,21 @@ We will use 25% of the data for training and testing(validation), then use anoth
 `library(caret)`  
 `library(ROSE)`  
 `library(dplyr)`   
-Using package caret to create the training and validation portion `trainingportion <- createDatapartition(y=data$target,p=0.25,list=FALSE)`   
+Using package caret to create the training and validation portion `trainingportion <- createDatapartition(y=data$target,p=0.25,list=FALSE)`   and further we split up by the trainingset and validationset by half and half
 
-Using ROSE to re-balance the churned and not churned observation partition. The ROSE package provides a good measure of SMOTE sampling method by using over/under sampling cross the data. `ovun.sample(data$target~.,data=data, method="over",N= 40000)`  
+Using`table(data$target)` to identify the partition between churned portion and not churned, we could see there is a little bit unbalanced ratio between each other Y: 22,500, N:18,000, so considering random forest will have a impact of classifiers (random forest using replace and re-sampling method to train the trees, minority of the class will have less chance to train the model, thus the out of bag(oob) error on predicting the minority class will be effected). under-sampling will reduce the observations; thus we decided to use over sampling method by SMOTE.
 
-Using dplyr package to easily select / filter the data in cleaning process
+Using ROSE to re-balance the churned and not churned observation partition. The ROSE package provides a good measure of SMOTE sampling method by using over/under sampling cross the data. `ovun.sample(data$target~.,data=data, method="over",N= 45000)`  
+
+Using dplyr package to easily select / filter the data in cleaning process, for example, there are some negative value in contract_life_years column, and we could regard these are database query error(150 of 400,000). So we could use `data <- data %>% filter(contract_life_years >= 0)`
+
+After we clean the data, now we could run a summary(trainingset) and summary(validation) again to make sure all the features in categorical is factor and numeric is numeric (yes, it could be character). Also we could export our target column name to an array `outcome <- c("target")` and also the all other predictors to  `predictors <- names(data)[!names(data) %in% outcome]`  
+
+# Feature selection and pre-analysis  
+
+With 77 features in 20,000 rows data is not a large size but still could be a big burden for a 8GB ram 2 core computer to build a large tree set. Specially if cross-validation is used by repeated CV method in multiple folds  
+
+
 
 
 
