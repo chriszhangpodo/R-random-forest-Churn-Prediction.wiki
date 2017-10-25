@@ -59,7 +59,8 @@ After we clean the data, now we could run a summary(trainingset) and summary(val
 
 # Feature selection and pre-analysis  
 
-With 77 features in 20,000 rows data is not a large size but still could be a big burden for a 8GB ram 2 core computer to build a large tree set. Specially if cross-validation is used by repeated CV method in multiple folds, the total tree  need to be built the k-folds * n times repeated * ntree. So we may need to further reduce some features by looking their internal correlation /other method like rfcv (random forest use cross validation on select how many mtry in each tree will be proper until the MSE is stabilized) 
+With 77 features in 20,000 rows data is not a large size but still could be a big burden for a 8GB ram 2 core computer to build a large tree set. 1000 trees with a 5 fold CV model takes about 1hs+ to build.  
+Specially if cross-validation is used by repeated CV method in multiple folds, the total tree  need to be built the k-folds * n times repeated * ntree. So we may need to further reduce some features by looking their internal correlation /other method like rfcv (random forest use cross validation on select how many mtry in each tree will be proper until the MSE is stabilized) 
 
 `library(corrplot)`
 `M <- cor(data[,-c(1,3:5)])` --- calculate the correlation for numeric features so had to remove the categorical one.  
