@@ -51,7 +51,7 @@ Using package caret to create the training and validation portion `trainingporti
 
 Using`table(data$target)` to identify the partition between churned portion and not churned, we could see there is a little bit unbalanced ratio between each other Y: 22,500, N:18,000, so considering random forest will have a impact of classifiers (random forest using replace and re-sampling method to train the trees, minority of the class will have less chance to train the model, thus the out of bag(oob) error on predicting the minority class will be effected). under-sampling will reduce the observations; thus we decided to use over sampling method by SMOTE.
 
-Using ROSE to re-balance the churned and not churned observation partition. The ROSE package provides a good measure of SMOTE sampling method by using over/under sampling cross the data. `ovun.sample(data$target~.,data=data, method="over",N= 45000)`  
+Using ROSE to re-balance the churned and not churned observation partition. The ROSE package provides a good measure of SMOTE sampling method by using over/under/both sampling cross the data. `ovun.sample(data$target~.,data=data, method="over",N= 45000)`  
 
 Using dplyr package to easily select / filter the data in cleaning process, for example, there are some negative value in contract_life_years column, and we could regard these are database query error(150 of 400,000). So we could use `data <- data %>% filter(contract_life_years >= 0)`
 
