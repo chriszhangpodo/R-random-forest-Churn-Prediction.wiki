@@ -55,11 +55,34 @@ Using ROSE to re-balance the churned and not churned observation partition. The 
 
 Using dplyr package to easily select / filter the data in cleaning process, for example, there are some negative value in contract_life_years column, and we could regard these are database query error(150 of 400,000). So we could use `data <- data %>% filter(contract_life_years >= 0)`
 
-After we clean the data, now we could run a summary(trainingset) and summary(validation) again to make sure all the features in categorical is factor and numeric is numeric (yes, it could be character). Also we could export our target column name to an array `outcome <- c("target")` and also the all other predictors to  `predictors <- names(data)[!names(data) %in% outcome]`  
+After we clean the data, now we could run a summary(trainingset) and summary(validation) again to make sure all the features in categorical is factor and numeric is numeric (yes, it could be character). Also we could export our target column name to an array `outcome <- c("target")` and also the all other predictors to  `predictors <- names(data)[!names(data) %in% outcome]` for later use in our project
 
 # Feature selection and pre-analysis  
 
-With 77 features in 20,000 rows data is not a large size but still could be a big burden for a 8GB ram 2 core computer to build a large tree set. Specially if cross-validation is used by repeated CV method in multiple folds  
+With 77 features in 20,000 rows data is not a large size but still could be a big burden for a 8GB ram 2 core computer to build a large tree set. Specially if cross-validation is used by repeated CV method in multiple folds, the total tree  need to be built the k-folds * n times repeated * ntree. So we may need to further reduce some features by looking their internal correlation /other method like rfcv (random forest use cross validation on select how many mtry in each tree will be proper until the MSE is stabilized) 
+
+`library(corrplot)`
+`M <- cor(data[,-c(1,3:5)])` --- calculate the correlation for numeric features so had to remove the categorical one.  
+If still want to have a look all feature correlation cross all categorical, we had to use Chi-Square test and p value.  
+IF it is a numeric feature with several categorical feature, we could use ANOVA  
+
+With large correlation feature pairs, we generally will leave one in, but still depends on the mtry value. 
+
+Another try is dump all features with a small size of portion data, setting 100 trees with out any CV to run a training and then check the varImp on the feature 
+
+We use rfcv to get the best mtry is between 16- 24, then we choose 24 will be the mtry. 
+
+We will delete some of the high correlation features like some one-hot encoded features 
+
+then we got total 43 features
+
+Next page we will discuss the training and the model building. 
+
+Also we will discuss the parallel calculation in R by using doSnow and Parallel/foreach. 
+
+Also we will discuss deeper in RF itself and explain why it is a such good algorithm not easy to overfit 
+
+
 
 
 
