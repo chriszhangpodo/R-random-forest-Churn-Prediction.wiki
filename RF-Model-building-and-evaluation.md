@@ -1,6 +1,6 @@
 # Some talks before our model
 
-**1 what is Random forest and how did it work**  
+**1 what is Random forest and how does it work**  
 
 Random forest is a supervised learning algorithm which could be used in many cases. It has two significant feature "random" and forest. Random forest is based on the decision tree concept foundation.  
 
