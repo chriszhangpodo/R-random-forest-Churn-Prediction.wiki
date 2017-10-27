@@ -47,3 +47,5 @@ Before we start to get our hands dirty in RF, i would like to talk about the RF 
 There are a lot of topic in decision trees and regression trees, generally, decision trees is using entropy and information gain to choose the node and then split; while the regression tree is using the smallest sum of squared error (variance) to split. (more to read in http://alumni.media.mit.edu/~tpminka/courses/36-350.2001/lectures/day19/) 
 
 Note: it is different that using regression trees to give a result probability comparing using decision trees but set `predict(...,type="prob")`. if you use decision trees but set `predict(...,type="prob")`, then the probabilities is relying on the votes score, if your model object = 'regression', then the prediction is a percentage vector anyway, you don't need to specify the type.   
+
+We will use decision tree and predict by type = prob as we want to use ROC and AUC to validate the model performance 
