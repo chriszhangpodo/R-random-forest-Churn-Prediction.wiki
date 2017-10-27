@@ -33,9 +33,10 @@ RandomForest package is a RF package only, very focused on RF features.
 
 In this case, i use RandomForest package only as i could use do.trace to monitor each tree's building in R console and also i could do a hold out CV manually.
 
-The model building code is easy`rffit <- randomforest(data$target~., data= data, ntree= n, myrt = m, maxnodes = j,importance = TRUE, do.trace = True)` 
+The model building code is easy`rffit <- randomforest(data$target~., data= data, ntree= n, mtry = m, maxnodes = j,importance = TRUE, do.trace = True)` 
 
 Few tips here: most of the algorithms in R could use the format of xx(target~., data=data) to train the model, ~ is the operator and means "on the right side will coming"; "." means all the variables that not yet be used. 
 Training format also could use matrix style which is a little bit quicker than the way above. Matrix format is like "x=, y=.."
 
+As you could see above, we could not start the model until we found the best parameters we need in RF, like nTree, Mtry, and the maxnodes  
 **5 Random forest regression VS classification**  
