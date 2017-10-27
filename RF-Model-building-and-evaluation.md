@@ -25,4 +25,17 @@ But on the other hand, if you want to compare RF with other algorithms, you'd be
 
 **4 How we start our first model**  
 
+Usually, we could use two common package to build a RF model in R (i will write a version of Python as well which it will use scikit-learn and Pandas .. etc.).  
+`library(caret)` or `library(RandomForest)` 
+The difference of this two package is caret is a package which contain a lot of other classification algorithms like Bagging trees (ada..), Bayesian, NN , KNN, regression... and also caret contains other tookit like CV, create data partition...etc..
+
+RandomForest package is a RF package only, very focused on RF features.
+
+In this case, i use RandomForest package only as i could use do.trace to monitor each tree's building in R console and also i could do a hold out CV manually.
+
+The model building code is easy`rffit <- randomforest(data$target~., data= data, ntree= n, myrt = m, maxnodes = j,importance = TRUE, do.trace = True)` 
+
+Few tips here: most of the algorithms in R could use the format of xx(target~., data=data) to train the model, ~ is the operator and means "on the right side will coming"; "." means all the variables that not yet be used. 
+Training format also could use matrix style which is a little bit quicker than the way above. Matrix format is like "x=, y=.."
+
 **5 Random forest regression VS classification**  
