@@ -23,7 +23,7 @@ The purpose of CV is using different sample set to validate the model performanc
 
 But on the other hand, if you want to compare RF with other algorithms, you'd better to use CV. Also, certainly, RF is not absolutely immune to overfitting. You may want to tune the RF by the mtry/ nTrees and the Maxnodes(tree depth)  
 
-**4 How we start our first model**  
+**4 How we start our first model in R**  
 
 Usually, we could use two common package to build a RF model in R (i will write a version of Python as well which it will use scikit-learn and Pandas .. etc.).  
 `library(caret)` or `library(RandomForest)` 
@@ -38,5 +38,12 @@ The model building code is easy`rffit <- randomforest(data$target~., data= data,
 Few tips here: most of the algorithms in R could use the format of xx(target~., data=data) to train the model, ~ is the operator and means "on the right side will coming"; "." means all the variables that not yet be used. 
 Training format also could use matrix style which is a little bit quicker than the way above. Matrix format is like "x=, y=.."
 
-As you could see above, we could not start the model until we found the best parameters we need in RF, like nTree, Mtry, and the maxnodes  
+As you could see above, we could not start the model until we found the best parameters we need in RF, like nTree, Mtry, and the maxnodes   
+
 **5 Random forest regression VS classification**  
+
+Before we start to get our hands dirty in RF, i would like to talk about the RF classification and Regression. As you see, the RF could do both classification and Regression in the package. If the target is a factor, the RF will be classification tree ensemble; while numeric or continuous, the RF will choose Regression Trees. 
+
+There are a lot of topic in decision trees and regression trees, generally, decision trees is using entropy and information gain to choose the node and then split; while the regression tree is using the smallest sum of squared error (variance) to split. (more to read in http://alumni.media.mit.edu/~tpminka/courses/36-350.2001/lectures/day19/) 
+
+Note: it is different that using regression trees to give a result probability comparing using decision trees but set `predict(...,type="prob")`. if you use decision trees but set `predict(...,type="prob")`, then the probabilities is relying on the votes score, if your model object = 'regression', then the prediction is a percentage vector anyway, you don't need to specify the type.   
