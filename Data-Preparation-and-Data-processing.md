@@ -71,7 +71,7 @@ With large correlation feature pairs, we generally will leave one in, but still 
 
 Another try is dumping all features with a small size of portion data, setting 100 trees with out any CV to run a training and then check the varImp on the feature 
 
-We use rfcv to get the best mtry is between 16- 24, then we choose 24 will be the mtry. 
+We use rfcv to get the best mtry is between 16- 30, then we choose 24 will be the mtry or we could do a real CV to decide the mtry. 
 
 We will delete some of the high correlation features like some one-hot encoded features 
 
