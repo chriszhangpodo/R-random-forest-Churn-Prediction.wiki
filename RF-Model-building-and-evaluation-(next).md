@@ -16,37 +16,48 @@ There are several ways to do the CV (not considering the maxnodes as we did not 
 If you are familiar with `library(caret)` 
 you probably know it is quite handy to do the CV via `trainControl`, while caret RF is quite slow as it tunes the model automatically by using tuneLength or tuneGrid  
 
-This time we will use our own repeated CV by using R script  
-`cv <- 5
-trainSet <- training1.1set5.2
-cvDivider <- floor(nrow(training1.1set5.2)/(cv+1))
+This time we will use our own repeated CV by using R script and combing with the rfcv method
 
-for (mtry1 in c(20,24,28,30)){
-  for (ntree1 in c(600,700,1000)){
-     indexCount <-1 
-     for (cv in seq(1:cv)){
-    #assign data chunk to data set  
-      datatestIndex <- c((cv*cvDivider):(cv*cvDivider +cvDivider)) 
-      dataTest <- trainSet[datatestIndex,]
-    #Other Chunks into Train
-      dataTrain <- trainSet[-datatestIndex,]
-    #train
-    rf.cv.1 <- randomForest(x=dataTrain[,predictors1],y=dataTrain[,outcomename1], ntree = ntree1,mtry = mtry1,importance=TRUE)
-    gc()
-    #predict
+ `rfcv(data[,predictors],data[,outcomenames] , cv.fold=5, step=2, recursive=FALSE)`
+
+Then we could get the plot by using `with(result, plot(n.var, error.cv, log="x", type="o", lwd=2))`
+Then you could get the best range of mtry is from 16-40 and let's cut it to 30 (by experiences)  
+
+Then we will use the CV to find out the best mtry and ntree pairs  
+`cv <- 5  
+trainSet <- training1.1set5.2     
+cvDivider <- floor(nrow(training1.1set5.2)/(cv+1))    
+
+for (mtry1 in c(20,24,28,30)){    
+  for (ntree1 in c(600,700,1000)){   
+     indexCount <-1    
+     for (cv in seq(1:cv)){    
+    #assign data chunk to data set      
+      datatestIndex <- c((cv*cvDivider):(cv*cvDivider +cvDivider))    
+      dataTest <- trainSet[datatestIndex,]    
+    #Other Chunks into Train   
+      dataTrain <- trainSet[-datatestIndex,]    
+    #train    
+    rf.cv.1 <- randomForest(x=dataTrain[,predictors1],y=dataTrain[,outcomename1], ntree = ntree1,mtry = 
+  mtry1,importance=TRUE)    
+    gc()    
+    #predict      
     predictions <- predict(rf.cv.1,dataTest[,predictors1],type="prob")
     
-    #accuracy by ROC and AUC
-    predictions.y <- predictions[,2]
-    pred.1 <- prediction(predictions.y,dataTest[,outcomename1])
-    auc <- performance(pred.1,"auc")
-    auc <- unlist(slot(auc,"y.values"))
+    #accuracy by ROC and AUC   
+    predictions.y <- predictions[,2]   
+    pred.1 <- prediction(predictions.y,dataTest[,outcomename1])   
+    auc <- performance(pred.1,"auc")   
+    auc <- unlist(slot(auc,"y.values"))    
     
-    #print(auc)
-    print(paste(mtry1,ntree1,cv,auc))
+    #print(auc)   
+    print(paste(mtry1,ntree1,cv,auc))   
      }
   }
 }`
+
+
+
 
 
 
