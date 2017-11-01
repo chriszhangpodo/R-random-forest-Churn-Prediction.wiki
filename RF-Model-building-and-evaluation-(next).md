@@ -21,7 +21,7 @@ This time we will use our own repeated CV by using R script and combing with the
  `rfcv(data[,predictors],data[,outcomenames] , cv.fold=5, step=2, recursive=FALSE)`
 
 Then we could get the plot by using `with(result, plot(n.var, error.cv, log="x", type="o", lwd=2))`
-![](Img\rfcv.PNG)
+![](R-random-forest-Churn-Prediction/Img/rfcv.PNG)
 Then you could get the best range of mtry is from 16-40 and let's cut it to 30 (by experiences)  
 
 Then we will use the CV to find out the best mtry and ntree pairs  
