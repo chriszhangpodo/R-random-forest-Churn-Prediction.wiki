@@ -58,10 +58,9 @@ for (mtry1 in c(20,24,28,30)){
   }
 }
 
+```    
+After running the CV 5 times on each iteration, you will get the AUC (area under the curve) value for each iteration showing in below block:
 ```
-
-
-
 [1] "20 600 1 0.94433400333366"    
 [1] "20 600 2 0.948419703557847"    
 [1] "20 600 3 0.95432480141218"   
@@ -122,6 +121,7 @@ for (mtry1 in c(20,24,28,30)){
 [1] "30 1000 3 0.955088506423457"
 [1] "30 1000 4 0.957995296884184"
 [1] "30 1000 5 0.950323275862069"
+```
 
 
 
