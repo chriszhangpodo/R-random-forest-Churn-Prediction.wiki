@@ -132,6 +132,27 @@ We used about 7600 rows data to do the CV and for Training, we would like to use
 
 `rf.fit <- randomForest(Churn_flag ~., data= training1, mtry = 30, ntree = 700, do.trace = T, importance = T)`  
 
+1. Churn_flag is the factor target for prediction  
+2. do.trace = T means we want to track the tree training by viewing the out of bag error rate on both class (Y and N)  
+3. importance = T means whether the important variables will be assessed, will means the model will calculate the mean decrease in accuracy when the important variable being removed.
+4, we don't use any tree pruning, thus no maxnodes
+
+The oob error showing like below: 
+```
+Row:   oobE     1      2
+334:   4.01%  4.62%  3.40%
+335:   4.03%  4.64%  3.41%
+336:   4.02%  4.63%  3.41%
+337:   4.03%  4.65%  3.41%
+338:   4.01%  4.64%  3.39%
+339:   4.02%  4.64%  3.40%
+340:   4.02%  4.64%  3.41%
+341:   4.01%  4.62%  3.40%
+.....
+``` 
+
+
+
 
 
 
