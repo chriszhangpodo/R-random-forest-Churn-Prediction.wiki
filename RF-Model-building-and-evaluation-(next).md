@@ -134,8 +134,8 @@ We used about 7600 rows data to do the CV and for Training, we would like to use
 
 1. Churn_flag is the factor target for prediction  
 2. do.trace = T means we want to track the tree training by viewing the out of bag error rate on both class (Y and N)  
-3. importance = T means whether the important variables will be assessed, will means the model will calculate the mean decrease in accuracy when the important variable being removed.
-4, we don't use any tree pruning, thus no maxnodes
+3. importance = T means whether the important variables will be assessed, it means the model will calculate the mean decrease in accuracy when the important variable being removed.
+4. we don't use any tree pruning, thus no maxnodes
 
 The oob error showing like below: 
 ```
@@ -150,8 +150,15 @@ Row:   oobE     1      2
 341:   4.01%  4.62%  3.40%
 .....
 ``` 
+You could see the exciting tree performance while the model was building its trees. In about No.300 tree, the error is slightly become small and give us good result. 
 
-
+After the console finished the running, we could use `rf.fit1$confusion` to see the confusion matrix
+``` 
+> rf.fit1$confusion
+      N     Y class.error
+N 24383  1153  0.04515194
+Y   880 24656  0.03446115
+``` 
 
 
 
