@@ -71,6 +71,8 @@ We could see that it has two modes and the median is appox. at 0.5
 
 We turned the Y/N to 1/0 in the testing data set then we could calculate the ROC, AUC, precision, recall, and the best cut off (usually, in a prediction, we treated value over 0.5 will be 1, <0.5 will be 0, but some times it did not give use the most accuracy rate, we need to sort all the predicted probabilities to see which value could give us the best accuracy).
 
+
+# Model evaluation test
 we use `library(ROCR)` to calculate the ROC/AUC/ACC/CUT-OFF/PRECISION-RECALL
 ```
 > pred.fit1 <- prediction(predict.fit1[,2],fulldata2.1.3.3$CHURN_FLAG_B)
@@ -147,10 +149,11 @@ We further use the precision curve only to target the precision value
 Precision is about 0.95, not bad!
 same method for recall, it is about 0.91, not bad as well!
 
-# Some talk at the end
+# Some talks at the end
 Churn prediction is quite common used in all sales analytics cross different industry. Further analysis will be continue on "how did we do when we had those high churned clients" 
 
-Usually, few options we could look into: 
+Usually, few options we could look into:   
+
 *1 we could have a look those high churned prob clients's characteristic. eg: their contract price, their payment method, their industry, their on subscription life month, their particular product usage....
 
 *2 Talking with project manager and sales manager to gather what is the most important clients for them, try to build those client's profile within the high churned clients simple
