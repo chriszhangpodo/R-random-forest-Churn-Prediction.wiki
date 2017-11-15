@@ -63,7 +63,7 @@ Results of the prediction is in below:
 ```
 Let's see the distribution of the prediction probabilities on Y: 
 
-[[R-random-forest-Churn-Prediction/Img/hist111.PNG]]
+[[https://github.com/chriszhangpodo/R-random-forest-Churn-Prediction/blob/master/Img/hist111.PNG]]
 
 We could see that it has two modes and the median is appox. at 0.5
 
@@ -77,7 +77,75 @@ we use `library(ROCR)` to calculate the ROC/AUC/ACC/CUT-OFF/PRECISION-RECALL
 # use prediction function in ROCR to run the calculation 
 > eval.fit1 <- performance(pred.fit1,"acc")
 # get accuracy performance
-> plot(eval.fit1,colorize = T)
-# making a plot for accuracy curve by cut_off colorized 
+> plot(eval.fit1)
+# making a plot for accuracy curve by cut_off
 ```
 We could see the accuracy curve as below: 
+[[https://github.com/chriszhangpodo/R-random-forest-Churn-Prediction/blob/master/Img/accuracy111.PNG]]
+
+In this acc curve, we could see that 0.5 is not a perfect threshold to determine whether it is 1 or 0.
+So we need to find out the best cut off in the model. 
+
+```
+y.max.fit1 <- which.max(slot(eval.fit1,"y.values")[[1]])
+# we first find out the max y value's position in the acc curve vector -- which is a vector of the accuracy rate on a cut off value x, using [[1]] is because slot() returned a list.
+> acc.fit1 <- slot(eval.fit1,"y.values")[[1]][y.max.fit1]
+> acc.fit1
+[1] 0.9209
+# find out the best accuracy
+
+> cut.off.fit1 <- slot(eval.fit1,"x.values")[[1]][y.max.fit1]
+# use that position to get corresponding x -- which is the cut off value
+> cut.off.fit1
+   344169 
+0.5471429 
+# when cut off value equals 0.5471429, we had the best accuracy rate
+
+```
+So, we know the threshold in 0.547, we had the best accuracy rate of 0.92 which is quite good for unseen data!
+
+Now we need to had a look for ROC, we need to know whether this model's accuracy is quite similar on predicting both Y and N. See pic below:
+
+[[https://github.com/chriszhangpodo/R-random-forest-Churn-Prediction/blob/master/Img/roc112.PNG]]
+
+The code to generate the ROC is like below:
+```
+> roc.fit1 <- performance(pred.fit1,"tpr","fpr")
+> plot(roc.fit1,colorize = T)
+> abline(a=0,b=1)
+
+```
+We could see that the curve is fair close to left corner, and the AUC is:
+
+```
+> auc.fit1 <- performance(pred.fit1,"auc")
+> auc.fit1.1 <- as.numeric(auc.fit1@y.values)
+> auc.fit1.1
+[1] 0.9652801
+```
+AUC is 0.96528, quite close to our cross validation AUC value -- 0.978, not bad!
+
+We could further have look with precision and recall curve
+```
+> precision.recall.fit1 <- performance(pred.fit1,"prec","rec")
+> plot(precision.recall.fit1)
+```
+[[https://github.com/chriszhangpodo/R-random-forest-Churn-Prediction/blob/master/Img/precision%20and%20recall.PNG]]
+
+We could see the best precision and recall pair by using cut off of 0.547 is about 0.9 and 0.8
+
+We further use the precision curve only to target the precision value
+```
+> precision.fit1 <- performance(pred.fit1,"prec")
+> plot(precision.fit1)
+> abline(v=0.547)
+> abline(h=0.93,v=0.547)
+> abline(h=0.95,v=0.547)
+```
+[[https://github.com/chriszhangpodo/R-random-forest-Churn-Prediction/blob/master/Img/precision.PNG]]
+
+Precision is about 0.95, not bad!
+same method for recall, it is about 0.91, not bad as well!
+
+
+ 
