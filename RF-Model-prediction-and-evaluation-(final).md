@@ -147,5 +147,21 @@ We further use the precision curve only to target the precision value
 Precision is about 0.95, not bad!
 same method for recall, it is about 0.91, not bad as well!
 
+# Some talk at the end
+Churn prediction is quite common used in all sales analytics cross different industry. Further analysis will be continue on "how did we do when we had those high churned clients" 
 
+Usually, few options we could look into: 
+*1 we could have a look those high churned prob clients's characteristic. eg: their contract price, their payment method, their industry, their on subscription life month, their particular product usage....
+
+*2 Talking with project manager and sales manager to gather what is the most important clients for them, try to build those client's profile within the high churned clients simple
+
+*3 By looking the low churned clients profile or feature importance to get what action is efficient to  retain the clients
+
+*4 Making a action list by analyzing the point above, and keep monitoring those high churned clients simple
+
+*5 Discuss prediction frequency with sales (project) managers, try to make a customer prediction profile dashboard by showing the churn probabilities.
+
+*6 Frequently looking the churn rate and data, modifying and optimizing the model again if possible 
+
+END
  
